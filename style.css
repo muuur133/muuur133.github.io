@@ -128,27 +128,50 @@ body.logged-in .banners {
   100% { transform: rotate(-2deg) skewX(5deg); }
 }
 
-/* ===== ТРИФОРС (КАРТИНКА) ===== */
+/* ===== ТРИФОРС ===== */
 .triforce-decor {
   position: fixed;
-  top: 22%; /* Позиция между заголовком и кнопками */
+  top: 23%; /* Размещаем ровно в пустом месте */
   left: 50%;
   transform: translateX(-50%);
   opacity: 0.9;
   pointer-events: none;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.8));
   transition: opacity 0.5s ease;
   animation: float-triforce 3s ease-in-out infinite alternate;
 }
 
-.triforce-decor img {
-  width: 120px; /* Размер картинки */
-  height: auto;
-  filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.7)); /* Золотое свечение */
+body.logged-in .triforce-decor {
+  opacity: 0;
 }
 
-body.logged-in .triforce-decor {
-  opacity: 0; /* Прячем при входе */
+/* Геометрия треугольников через clip-path (ровные и красивые) */
+.triforce-top,
+.triforce-left,
+.triforce-right {
+  width: 60px;
+  height: 52px;
+  background: var(--gold);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.triforce-bottom {
+  display: flex;
+  gap: 0;
+}
+
+.triforce-left {
+  clip-path: polygon(0% 0%, 100% 100%, 0% 100%);
+  margin-right: 2px;
+}
+
+.triforce-right {
+  clip-path: polygon(100% 0%, 100% 100%, 0% 100%);
+  margin-left: 2px;
 }
 
 @keyframes float-triforce {
