@@ -129,40 +129,37 @@ body.logged-in .banners {
   100% { transform: rotate(-2deg) skewX(5deg); }
 }
 
-/* ===== ТРИФОРС (по центру) ===== */
+/* ===== ТРИФОРС (ВНИЗУ ЭКРАНА) ===== */
 .triforce-decor {
   position: fixed;
-  top: 50%;
+  bottom: 40px; /* Прижимаем к низу */
   left: 50%;
-  transform: translate(-50%, -50%) scale(0.9);
-  opacity: 0.15; /* Он теперь виден сразу, но полупрозрачный */
+  transform: translateX(-50%);
+  opacity: 0.8; /* Делаем ярким */
   pointer-events: none;
-  z-index: 1; /* Позади интерфейса */
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  z-index: 2; /* Он будет позади формы, но форма находится выше */
   display: flex;
   flex-direction: column;
   align-items: center;
-  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
+  filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
+  transition: opacity 0.5s ease;
+  animation: float-triforce 3s ease-in-out infinite alternate;
 }
 
-/* При входе делаем его чуть более заметным */
+/* При входе делаем его тусклым, чтобы не мешал */
 body.logged-in .triforce-decor {
   opacity: 0.1;
-  transform: translate(-50%, -50%) scale(1.1);
-  animation: triforce-pulse 4s infinite alternate;
 }
 
+/* Классические треугольники через border */
 .triforce-top,
 .triforce-left,
 .triforce-right {
-  width: 160px;
-  height: 138px; 
-  background: var(--gold);
-  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-}
-
-.triforce-top {
-  margin-bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-bottom: 104px solid var(--gold);
 }
 
 .triforce-bottom {
@@ -170,19 +167,21 @@ body.logged-in .triforce-decor {
   gap: 0;
 }
 
-.triforce-left {
-  clip-path: polygon(0% 0%, 100% 100%, 0% 100%);
-  margin-right: 2px;
-}
-
+.triforce-left,
 .triforce-right {
-  clip-path: polygon(100% 0%, 100% 100%, 0% 100%);
-  margin-left: 2px;
+  transform: rotate(180deg);
 }
 
-@keyframes triforce-pulse {
-  0% { filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4)); }
-  100% { filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.8)); }
+.triforce-left {
+  margin-right: 4px;
+}
+.triforce-right {
+  margin-left: 4px;
+}
+
+@keyframes float-triforce {
+  0% { transform: translateX(-50%) translateY(0); }
+  100% { transform: translateX(-50%) translateY(-15px); }
 }
 
 /* ===== Заголовок «Вход» ===== */
