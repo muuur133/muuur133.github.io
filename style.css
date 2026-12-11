@@ -128,54 +128,27 @@ body.logged-in .banners {
   100% { transform: rotate(-2deg) skewX(5deg); }
 }
 
-/* ===== ТРИФОРС (ПОД ЗАГОЛОВКОМ) ===== */
+/* ===== ТРИФОРС (КАРТИНКА) ===== */
 .triforce-decor {
   position: fixed;
-  top: 22%; /* Размещаем ровно в том пустом месте */
+  top: 22%; /* Позиция между заголовком и кнопками */
   left: 50%;
   transform: translateX(-50%);
-  opacity: 0.85;
+  opacity: 0.9;
   pointer-events: none;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.7));
   transition: opacity 0.5s ease;
   animation: float-triforce 3s ease-in-out infinite alternate;
 }
 
-/* При входе прячем его */
+.triforce-decor img {
+  width: 120px; /* Размер картинки */
+  height: auto;
+  filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.7)); /* Золотое свечение */
+}
+
 body.logged-in .triforce-decor {
-  opacity: 0;
-}
-
-/* Классические треугольники через border */
-.triforce-top,
-.triforce-left,
-.triforce-right {
-  width: 0;
-  height: 0;
-  border-left: 45px solid transparent;
-  border-right: 45px solid transparent;
-  border-bottom: 78px solid var(--gold);
-}
-
-.triforce-bottom {
-  display: flex;
-  gap: 0;
-}
-
-.triforce-left,
-.triforce-right {
-  transform: rotate(180deg);
-}
-
-.triforce-left {
-  margin-right: 3px;
-}
-.triforce-right {
-  margin-left: 3px;
+  opacity: 0; /* Прячем при входе */
 }
 
 @keyframes float-triforce {
@@ -213,8 +186,8 @@ body.logged-in #login-title {
   position: fixed;
   top: 50%;
   left: 50%;
-  /* Добавили отступ сверху (padding-top), чтобы кнопки опустились и не мешали Трифорсу */
-  transform: translate(-50%, -40%); 
+  /* Сдвигаем форму вниз, чтобы освободить место для Трифорса */
+  transform: translate(-50%, -25%);
   display: flex;
   flex-direction: column;
   gap: 18px;
