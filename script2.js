@@ -16,28 +16,30 @@ import {
   signInWithEmailLink
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 import {
-  getDatabase,
-  ref,
-  push,
-  onValue,
+  getFirestore,
+  collection,
+  addDoc,
+  onSnapshot,
+  query,
+  orderBy,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-database.js";
+} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyBqnrIPnoMm8ZQKP8iPgW1jpQdzWtYBLb8",
     authDomain: "muuur1242.firebaseapp.com",
-    databaseURL: "https://muuur1242-default-rtdb.firebaseio.com",
     projectId: "muuur1242",
     storageBucket: "muuur1242.firebasestorage.app",
     messagingSenderId: "594721313944",
     appId: "1:594721313944:web:e4792dc4198f6583d1aced",
     measurementId: "G-DHLKG8FFLM"
+    // databaseURL больше не нужен
 };
 
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const auth = getAuth(app);
-const db = getDatabase(app);
+const db = getFirestore(app);
 
 // ================= ВХОД ЧЕРЕЗ ПРОВАЙДЕРОВ (РЕДИРЕКТ) =================
 
@@ -60,7 +62,6 @@ document.getElementById("github-login-btn")?.addEventListener("click", async () 
     try {
       const result = await signInWithPopup(auth, provider);
       console.log("Вход через GitHub (popup) выполнен:", result.user);
-      // onAuthStateChanged сам обновит интерфейс
     } catch (error) {
       console.error("КОД ОШИБКИ (GitHub popup):", error.code);
       console.error("Ошибка входа через GitHub (popup):", error.code, error.message);
@@ -70,10 +71,8 @@ document.getElementById("github-login-btn")?.addEventListener("click", async () 
           alert("Браузер заблокировал всплывающее окно. Разрешите popup для сайта или выберите «Без всплывающего окна».");
           break;
         case "auth/popup-closed-by-user":
-          // Пользователь сам закрыл — молчим
           break;
         case "auth/cancelled-popup-request":
-          // Было открыто несколько popup подряд — игнорируем
           break;
         case "auth/operation-not-allowed":
           alert("GitHub-провайдер не включён в Firebase Console → Authentication → Sign-in method.");
@@ -86,7 +85,6 @@ document.getElementById("github-login-btn")?.addEventListener("click", async () 
       }
     }
   } else {
-    // Редирект — без всплывающего окна
     signInWithRedirect(auth, provider).catch((error) => {
       console.error("КОД ОШИБКИ (GitHub redirect):", error.code);
       console.error("Ошибка входа через GitHub (redirect):", error.code, error.message);
@@ -95,7 +93,6 @@ document.getElementById("github-login-btn")?.addEventListener("click", async () 
   }
 });
 
-// Восстановить выбор режима входа из localStorage
 const githubModeSelect = document.getElementById("github-login-mode");
 if (githubModeSelect) {
   const saved = localStorage.getItem("githubLoginMode");
@@ -112,7 +109,6 @@ document.getElementById("google-login-btn")?.addEventListener("click", () => {
   loginWithProvider(new GoogleAuthProvider(), "Google");
 });
 
-// Обработка результата после возврата с редиректа
 getRedirectResult(auth)
   .then((result) => {
     if (result) {
@@ -140,7 +136,6 @@ const emailInput = document.getElementById("email-link-input");
 const passwordInput = document.getElementById("password-input");
 const emailMsg = document.getElementById("email-panel-msg");
 
-// Кнопка «Назад» — закрывает панель email и сбрасывает сообщение
 const emailBackBtn = document.getElementById("email-back-btn");
 if (emailBackBtn && emailPanel) {
   emailBackBtn.addEventListener("click", () => {
@@ -149,7 +144,6 @@ if (emailBackBtn && emailPanel) {
   });
 }
 
-// Регистрация по email + пароль
 document.getElementById("email-register-btn")?.addEventListener("click", async () => {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
@@ -165,12 +159,10 @@ document.getElementById("email-register-btn")?.addEventListener("click", async (
     console.log("Зарегистрирован:", userCredential.user);
   } catch (error) {
     console.error("КОД ОШИБКИ (register):", error.code);
-    console.error("Ошибка регистрации:", error);
     emailMsg.textContent = "Ошибка: " + error.code + " — " + error.message;
   }
 });
 
-// Вход по email + пароль
 document.getElementById("email-password-login-btn")?.addEventListener("click", async () => {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
@@ -183,17 +175,14 @@ document.getElementById("email-password-login-btn")?.addEventListener("click", a
   try {
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
     console.log("Вход по паролю выполнен:", userCredential.user);
-    // onAuthStateChanged автоматически покажет интерфейс
   } catch (error) {
     console.error("КОД ОШИБКИ (email login):", error.code);
-    console.error("Ошибка входа:", error);
     emailMsg.textContent = "Ошибка: " + error.code + " — " + error.message;
   }
 });
 
 // ================= ВХОД БЕЗ ПАРОЛЯ (EMAIL LINK) =================
 
-// 1. Отправка ссылки
 document.getElementById("passwordless-btn")?.addEventListener("click", async () => {
   const email = emailInput.value.trim();
 
@@ -203,7 +192,7 @@ document.getElementById("passwordless-btn")?.addEventListener("click", async () 
   }
 
   const actionCodeSettings = {
-    url: "https://muuur133.github.io/", // замените, если домен другой
+    url: "https://muuur133.github.io/",
     handleCodeInApp: true
   };
 
@@ -214,12 +203,10 @@ document.getElementById("passwordless-btn")?.addEventListener("click", async () 
     console.log("Ссылка отправлена на:", email);
   } catch (error) {
     console.error("КОД ОШИБКИ (passwordless send):", error.code);
-    console.error("Ошибка отправки ссылки:", error);
     emailMsg.textContent = "Ошибка: " + error.code + " — " + error.message;
   }
 });
 
-// 2. Завершение входа по ссылке
 if (isSignInWithEmailLink(auth, window.location.href)) {
   let email = window.localStorage.getItem("emailForSignIn");
 
@@ -235,7 +222,6 @@ if (isSignInWithEmailLink(auth, window.location.href)) {
       })
       .catch((error) => {
         console.error("КОД ОШИБКИ (passwordless signIn):", error.code);
-        console.error("Ошибка входа по ссылке:", error);
         alert("Ошибка входа по ссылке: " + error.code + " — " + error.message);
       });
   }
@@ -248,14 +234,16 @@ document.getElementById("logout-btn")?.addEventListener("click", () => {
     .then(() => console.log("Пользователь вышел"))
     .catch((error) => {
       console.error("КОД ОШИБКИ (logout):", error.code);
-      console.error("Ошибка выхода:", error);
     });
 });
 
-// ================= БАЗА ДАННЫХ =================
+// ================= БАЗА ДАННЫХ (FIRESTORE) =================
 
 const itemsList = document.getElementById("items-list");
 const addForm = document.getElementById("add-form");
+
+// Храним отписку от onSnapshot, чтобы не накапливать слушатели
+let unsubscribeItems = null;
 
 onAuthStateChanged(auth, (user) => {
   if (user) {
@@ -265,52 +253,71 @@ onAuthStateChanged(auth, (user) => {
   } else {
     document.body.classList.remove("logged-in");
     if (itemsList) itemsList.innerHTML = "";
-    // Скрываем панель email после выхода
     if (emailPanel) emailPanel.classList.remove("open");
+
+    // Отписываемся от слушателя при выходе
+    if (unsubscribeItems) {
+      unsubscribeItems();
+      unsubscribeItems = null;
+    }
   }
 });
 
 function loadItems() {
-  const itemsRef = ref(db, "items");
+  if (!itemsList) return;
 
-  onValue(itemsRef, (snapshot) => {
-    if (!itemsList) return;
-    itemsList.innerHTML = "";
-    const data = snapshot.val();
+  // Отписываемся от предыдущего слушателя перед новой подпиской
+  if (unsubscribeItems) {
+    unsubscribeItems();
+    unsubscribeItems = null;
+  }
 
-    if (data) {
-      Object.entries(data).forEach(([key, item]) => {
+  const q = query(collection(db, "items"), orderBy("createdAt", "desc"));
+
+  unsubscribeItems = onSnapshot(
+    q,
+    (snapshot) => {
+      itemsList.innerHTML = "";
+
+      if (snapshot.empty) {
+        itemsList.innerHTML = "<li>Пока нет записей</li>";
+        return;
+      }
+
+      snapshot.forEach((docSnap) => {
+        const item = docSnap.data();
         const li = document.createElement("li");
+        // createdAt может быть null сразу после добавления — просто показываем поля
         li.textContent = `${item.name}: ${item.desc}`;
         itemsList.appendChild(li);
       });
-    } else {
-      itemsList.innerHTML = "<li>Пока нет записей</li>";
+    },
+    (error) => {
+      console.error("КОД ОШИБКИ (onSnapshot):", error.code);
+      console.error("Ошибка чтения из Firestore:", error);
     }
-  });
+  );
 }
 
 if (addForm) {
-  addForm.addEventListener("submit", (e) => {
+  addForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const name = document.getElementById("item-name").value;
     const desc = document.getElementById("item-desc").value;
 
-    const itemsRef = ref(db, "items");
-    push(itemsRef, {
-      name: name,
-      desc: desc,
-      author: auth.currentUser.uid,
-      createdAt: serverTimestamp()
-    })
-      .then(() => {
-        console.log("Запись добавлена");
-        addForm.reset();
-      })
-      .catch((error) => {
-        console.error("КОД ОШИБКИ (add item):", error.code);
-        console.error("Ошибка добавления:", error);
+    try {
+      await addDoc(collection(db, "items"), {
+        name: name,
+        desc: desc,
+        author: auth.currentUser.uid,
+        createdAt: serverTimestamp()
       });
+      console.log("Запись добавлена");
+      addForm.reset();
+    } catch (error) {
+      console.error("КОД ОШИБКИ (add item):", error.code);
+      console.error("Ошибка добавления:", error);
+    }
   });
 }
