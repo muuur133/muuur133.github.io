@@ -60,7 +60,6 @@ body::after {
 }
 
 /* ===== ЗНАМЁНА ХАЙРУЛА (по бокам) ===== */
-
 .banners {
   position: fixed;
   top: 0;
@@ -84,7 +83,7 @@ body.logged-in .banners {
   background: linear-gradient(180deg, #1a3f66 0%, #0e2540 100%);
   border: 2px solid var(--gold-dark);
   border-top: none;
-  border-radius: 0 0 100% 0 / 0 0 40% 0; /* Фигурный низ */
+  border-radius: 0 0 100% 0 / 0 0 40% 0;
   box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 5px 5px 15px rgba(0,0,0,0.6);
   position: relative;
   transform-origin: top center;
@@ -96,7 +95,6 @@ body.logged-in .banners {
   animation: wave-right 3.5s ease-in-out infinite alternate;
 }
 
-/* Золотой крест на флаге */
 .banner::before,
 .banner::after {
   content: "";
@@ -131,39 +129,36 @@ body.logged-in .banners {
   100% { transform: rotate(-2deg) skewX(5deg); }
 }
 
-/* ===== БОЛЬШОЙ ТРИФОРС НА ФОНЕ (появляется после входа) ===== */
-
+/* ===== ТРИФОРС (по центру) ===== */
 .triforce-decor {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) scale(0.9);
-  opacity: 0;
+  opacity: 0.15; /* Он теперь виден сразу, но полупрозрачный */
   pointer-events: none;
-  z-index: 2; /* Позади формы, но поверх фона */
+  z-index: 1; /* Позади интерфейса */
   transition: opacity 0.8s ease, transform 0.8s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
-  filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.4));
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
 }
 
-/* Показываем Трифорс при входе */
+/* При входе делаем его чуть более заметным */
 body.logged-in .triforce-decor {
-  opacity: 0.15; /* Делаем полупрозрачным, чтобы не мешал читать */
-  transform: translate(-50%, -50%) scale(1);
+  opacity: 0.1;
+  transform: translate(-50%, -50%) scale(1.1);
   animation: triforce-pulse 4s infinite alternate;
 }
 
-/* Геометрия Трифорса (3 треугольника) */
 .triforce-top,
 .triforce-left,
 .triforce-right {
-  width: 0;
-  height: 0;
-  border-left: 60px solid transparent;
-  border-right: 60px solid transparent;
-  border-bottom: 104px solid var(--gold);
+  width: 160px;
+  height: 138px; 
+  background: var(--gold);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
 }
 
 .triforce-top {
@@ -172,25 +167,28 @@ body.logged-in .triforce-decor {
 
 .triforce-bottom {
   display: flex;
-  gap: 0; /* Треугольники вплотную */
+  gap: 0;
 }
 
-/* Переворачиваем нижние треугольники */
-.triforce-left,
+.triforce-left {
+  clip-path: polygon(0% 0%, 100% 100%, 0% 100%);
+  margin-right: 2px;
+}
+
 .triforce-right {
-  transform: rotate(180deg);
+  clip-path: polygon(100% 0%, 100% 100%, 0% 100%);
+  margin-left: 2px;
 }
 
 @keyframes triforce-pulse {
-  0% { filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3)); }
-  100% { filter: drop-shadow(0 0 50px rgba(212, 175, 55, 0.8)); }
+  0% { filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4)); }
+  100% { filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.8)); }
 }
 
 /* ===== Заголовок «Вход» ===== */
-
 #login-title {
   position: fixed;
-  top: 15%;
+  top: 12%;
   left: 50%;
   transform: translateX(-50%);
   font-family: 'Cinzel', Georgia, serif;
@@ -213,7 +211,6 @@ body.logged-in #login-title {
 }
 
 /* ===== Контейнер входа ===== */
-
 #auth-block {
   position: fixed;
   top: 50%;
@@ -238,7 +235,6 @@ body.logged-in #auth-block {
 }
 
 /* ===== Блок данных после входа ===== */
-
 #app-content {
   position: fixed;
   top: 50%;
@@ -261,7 +257,6 @@ body.logged-in #app-content {
 }
 
 /* ===== Кнопки ===== */
-
 button {
   padding: 16px 32px;
   font-family: 'EB Garamond', Georgia, serif;
@@ -277,6 +272,7 @@ button {
   transition: all 0.25s ease;
   box-shadow: 0 2px 0 #000, 0 0 12px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(240, 217, 122, 0.2);
   text-shadow: 0 1px 2px #000;
+  z-index: 10;
 }
 
 button:hover {
@@ -289,7 +285,6 @@ button:active {
   transform: translateY(1px);
 }
 
-/* Кнопка выхода — «тревожная» красная */
 #logout-btn {
   align-self: flex-end;
   color: #ffd6d6;
@@ -306,7 +301,6 @@ button:active {
   box-shadow: 0 2px 0 #000, 0 0 18px rgba(168, 50, 50, 0.8);
 }
 
-/* Кнопка "Войти через Email" — синяя «нави» */
 #email-toggle-btn {
   color: #d6e6ff;
   border-color: var(--navi-blue);
@@ -320,8 +314,7 @@ button:active {
   box-shadow: 0 2px 0 #000, 0 0 18px rgba(58, 110, 165, 0.8);
 }
 
-/* ===== Строка входа через GitHub: select + кнопка ===== */
-
+/* ===== GitHub ===== */
 .github-login-row {
   display: flex;
   flex-direction: column;
@@ -377,8 +370,7 @@ button:active {
   font-size: 17px;
 }
 
-/* ===== Панель входа через Email ===== */
-
+/* ===== Панель Email ===== */
 #email-panel {
   display: none;
   flex-direction: column;
@@ -455,7 +447,6 @@ button:active {
   box-shadow: 0 2px 0 #000, 0 0 15px rgba(168, 50, 50, 0.8);
 }
 
-/* Кнопка "Войти без пароля" — синяя «нави» */
 #passwordless-btn {
   color: #d6e6ff;
   border-color: var(--navi-blue);
@@ -469,7 +460,6 @@ button:active {
   box-shadow: 0 2px 0 #000, 0 0 18px rgba(58, 110, 165, 0.8);
 }
 
-/* Кнопка регистрации — золотая */
 #email-register-btn {
   color: var(--gold-light);
   border-color: var(--gold);
@@ -483,8 +473,6 @@ button:active {
   letter-spacing: 1px;
 }
 
-/* ===== Скрываем кнопки соцсетей, когда панель email открыта ===== */
-
 #auth-block:has(#email-panel.open) #github-login-btn,
 #auth-block:has(#email-panel.open) .github-login-row,
 #auth-block:has(#email-panel.open) #google-login-btn,
@@ -493,7 +481,6 @@ button:active {
 }
 
 /* ===== Форма ===== */
-
 #add-form {
   display: flex;
   flex-direction: column;
@@ -511,7 +498,6 @@ button:active {
 }
 
 /* ===== Список ===== */
-
 h3 {
   font-family: 'Cinzel', Georgia, serif;
   font-size: 18px;
