@@ -1,15 +1,5 @@
 /* ===== Шрифты ===== */
-/* Hylian 64 — положи файл Hylian64.ttf в папку fonts/ рядом со style.css.
-   Если файла нет — браузер откатится на Cinzel, ничего не сломается. */
-@font-face {
-  font-family: 'Hylian 64';
-  src: url('./fonts/Hylian64.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital,wght@0,500;0,700;1,500&display=swap');
 
 * {
   box-sizing: border-box;
@@ -19,10 +9,10 @@
 
 :root {
   --gold: #d4af37;
-  --gold-light: #f0d97a;
+  --gold-light: #fceea7;
   --gold-dark: #8a6d1f;
   --forest: #1f3d2b;
-  --forest-deep: #0e1f16;
+  --forest-deep: #0a140e;
   --parchment: #e8dcc0;
   --navi-blue: #3a6ea5;
   --danger: #a83232;
@@ -83,13 +73,14 @@ body::after {
   top: 8%;
   left: 50%;
   transform: translateX(-50%);
-  font-family: 'Hylian 64', 'Cinzel', Georgia, serif;
-  font-size: 36px;
-  letter-spacing: 4px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 32px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
   color: var(--gold-light);
   text-shadow:
     0 2px 0 var(--gold-dark),
-    0 0 20px rgba(212, 175, 55, 0.5),
+    0 0 20px rgba(212, 175, 55, 0.6),
     0 0 40px rgba(212, 175, 55, 0.2);
   z-index: 8;
   transition: opacity 0.5s ease;
@@ -154,8 +145,8 @@ body.logged-in #app-content {
 
 button {
   padding: 16px 32px;
-  font-family: 'EB Garamond', 'Friz Quadrata', Georgia, serif;
-  font-size: 17px;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 1.5px;
   color: var(--gold-light);
@@ -194,7 +185,7 @@ button:active {
   box-shadow: 0 2px 0 #000, 0 0 8px rgba(168, 50, 50, 0.5);
   text-shadow: 0 1px 2px #000;
   padding: 10px 20px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 #logout-btn:hover {
@@ -230,7 +221,7 @@ button:active {
   width: 100%;
   padding: 14px 38px 14px 16px;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--gold-light);
@@ -277,7 +268,7 @@ button:active {
 .github-login-row #github-login-btn {
   width: 100%;
   padding: 14px 20px;
-  font-size: 16px;
+  font-size: 17px;
 }
 
 /* ===== Панель входа через Email ===== */
@@ -339,13 +330,13 @@ button:active {
 
 #email-panel button {
   padding: 12px 20px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .back-btn {
   align-self: flex-start;
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 1px;
   color: #ffd6d6;
   border-color: var(--danger);
@@ -380,7 +371,7 @@ button:active {
 }
 
 #email-panel-msg {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--gold-light);
   text-align: center;
   min-height: 18px;
@@ -445,7 +436,7 @@ button:active {
 
 h3 {
   font-family: 'Cinzel', Georgia, serif;
-  font-size: 16px;
+  font-size: 18px;
   letter-spacing: 3px;
   color: var(--gold-light);
   text-shadow: 0 1px 0 #000, 0 0 10px rgba(212, 175, 55, 0.5);
@@ -475,7 +466,7 @@ h3 {
   border-left: 4px solid var(--gold-dark);
   color: var(--parchment);
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 16px;
+  font-size: 17px;
   background: rgba(212, 175, 55, 0.04);
   text-shadow: 0 1px 1px #000;
   transition: background 0.2s ease;
