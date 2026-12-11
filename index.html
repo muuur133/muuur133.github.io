@@ -3,12 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Neon Auth</title>
+  <title>Neon Auth — Zelda Edition</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h2 id="login-title">Вход</h2>
+  <!-- Флаги по бокам экрана -->
+  <div class="banners" aria-hidden="true">
+    <div class="banner left"></div>
+    <div class="banner right"></div>
+  </div>
+
+  <!-- Декоративный Трифорс (появится после входа) -->
+  <div class="triforce-decor" aria-hidden="true">
+    <div class="triforce-top"></div>
+    <div class="triforce-bottom">
+      <div class="triforce-left"></div>
+      <div class="triforce-right"></div>
+    </div>
+  </div>
+
+  <h1 id="login-title">Вход</h1>
 
   <!-- Блок входа -->
   <div id="auth-block">
